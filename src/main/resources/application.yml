@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: pocket-lingo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pocketlingo
+    username: ${DB_USERNAME:pocketlingo}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-change-this-in-production-please-make-it-long-enough-for-security}
+  expiration: 86400000  # 24 hours
+
+logging:
+  level:
+    com.pocketlingo: DEBUG
+    org.springframework.security: DEBUG
